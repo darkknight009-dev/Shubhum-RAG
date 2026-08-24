@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlite-valvebot"
+version = "0.1.0"
+description = "Isolated SQLite-backed chatbot for valve inspection reports"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40,<1",
+    "numpy>=1.24",
+    "openai>=1.0,<2",
+    "pymupdf>=1.24",
+    "python-dotenv>=1.0,<2",
+    "sqlglot>=25,<30",
+    "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sqlite_valvebot = ["schema.sql"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
